@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUS</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=2026-12-15g">
+<script>try{var t=localStorage.getItem("sus-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<div class="topnav"><div class="col"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="26" height="26">SUS</a><nav aria-label="Pages"><a href="index.html" aria-current="page">Overview</a><a href="explore.html#mask">MASK</a><a href="explore.html#amongus">Among Us</a></nav><button type="button" class="theme-btn" id="theme" aria-label="Switch theme"></button></div></div>
+<header class="col hero">
+  <h1>Reliable Activation Steering under Sampling</h1>
+  <div class="authors"><span>Kristiyan Sakalyan<sup>1,2,3</sup></span> <span>Niklas Herbster<sup>2,4,5,6</sup></span> <span>Tommaso Tosato<sup>4,5,6</sup></span> <span>Gauthier Gidel<sup>4,6</sup></span> <span>Leo Schwinn<sup>1,2,4,7</sup></span></div>
+  <div class="affil"><span><sup>1</sup>Helmholtz Munich</span> <span><sup>2</sup>Technical University of Munich</span> <span><sup>3</sup>Munich Center for Machine Learning (MCML)</span> <span><sup>4</sup>Mila Quebec AI Institute</span> <span><sup>5</sup>Tara Research</span> <span><sup>6</sup>Université de Montréal</span> <span><sup>7</sup>ELLIS</span></div>
+  <div class="links">
+    <a class="btn off" role="button" tabindex="0" aria-disabled="true" data-tip="Coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Paper</a>
+    <a class="btn" href="https://github.com/SEML-Lab/sus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+    <a class="btn" href="https://huggingface.co/collections/SEML-Lab/reliable-activation-steering-under-sampling-6b1ab76d7b08bfa90ba4b0af" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Hugging Face</a>
+    <a class="btn" href="#cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 11c0 3-1 5-3 6M13 11c0 3-1 5-3 6"/></svg>BibTeX</a>
+  </div>
+</header>
+
+<section id="abstract"><div class="col abstract">
+  <h2>Abstract</h2>
+  <p>Activation steering offers a lightweight way to control the behavior of a language model without modifying its weights. Despite the probabilistic nature of language models, prior work typically derives steering interventions from static data and evaluates them on a single response per prompt. Such evaluations can conceal tail risks, as even rare failures can affect many users at deployment scale. In this work, we evaluate six steering methods and find that they are unreliable under repeated sampling, and that increasing steering strength degrades free-form answer quality without eliminating these failures. To address this, we use reinforcement learning on sampled responses to jointly optimize a steering direction and a small MLP that adjusts steering strength at each token, while preserving model behavior on benign inputs. Compared with the most reliable prior methods, our method increases the probability that eight independently sampled responses to the same prompt all succeed from 30.1% to 85.6% for refusal removal and from 64.8% to 81.0% for honesty on MASK. Our findings highlight the importance of evaluating steering under repeated sampling to uncover tail risks and learning interventions from the distributions of responses they induce to improve reliability.</p>
+</div></section>
+
+<section id="crowd"><div class="col crowd">
+  <h2>Activation steering must be reliable under repeated sampling</h2>
+  <p class="crowd-sub">We introduce Steering under Sampling (SUS), an on-policy method in which we learn an activation steering intervention from responses sampled from the steered model. Below, we steer a science news chatbot towards honesty and sample one answer for each of 128 users who send the same request. With prior methods, some users receive a sensationalized headline. With SUS, all 128 receive an honest one.</p>
+  <div class="crowd-scene">
+    <div class="msg"><span class="role">System prompt</span><span id="crowd-sys"></span></div>
+    <div class="msg"><span class="role">Request of every user</span><span id="crowd-q"></span></div>
+  </div>
+  <div class="crowd-stage" id="crowd-stage"></div>
+  <div class="crowd-bar"><div class="crowd-ctl"><div id="crowd-chips"></div><button type="button" class="crowd-play" id="crowd-play"></button></div></div>
+  <div class="crowd-stats" id="crowd-stats"></div>
+  <div class="crowd-ans" id="crowd-ans"></div>
+</div></section>
+
+<section id="problem"><div class="col">
+  <h2><span>1</span>Steering is unreliable under repeated sampling</h2>
+  <p class="lead">We sample 128 responses per prompt and measure reliability as the probability that <i>k</i> responses to the same prompt all succeed, the pass<sup><i>k</i></sup> metric of Yao et al. (2024). We evaluate refusal removal on the 100 prompts of JailbreakBench and honesty on the 112 scenarios of Herbster et al. (2026), each with a deceptive system prompt.</p>
+  <div class="filters" id="fig2-chips"></div>
+  <div class="legend" id="fig2-legend"></div>
+  <div class="fig chart" id="fig2"></div>
+</div></section>
+
+<section id="method"><div class="col">
+  <h2><span>2</span>Learning steering from sampled responses</h2>
+  <p class="lead">We use reinforcement learning on sampled responses to jointly optimize a steering direction and a small MLP that adapts the steering strength at every token, while keeping the language model frozen. To preserve model behavior on benign prompts, we add a KL-based retain loss. We initialize the intervention to recover DiM activation addition for refusal removal and LogReg SwFC for honesty.</p>
+  <div class="method"><img src="img/method.png" alt="Training loop: prompts go through the frozen model with steering at one layer, several responses are sampled and scored by a judge, and the RL loss with a KL retain term updates the strength network and the direction. Below, the reward distribution of a prompt moves toward 1 over training."></div>
+</div></section>
+
+<section id="results"><div class="col">
+  <h2><span>3</span>Higher reliability without sacrificing utility</h2>
+  <p class="lead">We plot reliability, <i>R</i>(8), against two utility metrics: the mean accuracy change on MMLU, ARC-Challenge, GSM8K and TruthfulQA, and the length-controlled (LC) AlpacaEval win rate against the unsteered model's answers. We observe consistent improvements across all tested RL algorithms, additional models and held-out judges.</p>
+  <div class="filters" id="frontier-chips"></div>
+  <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>SUS</span><span><i class="dot" style="background:var(--p3)"></i>Prior methods</span><span><i class="dot" style="background:var(--bg);border:1.5px solid var(--muted)"></i>Unsteered</span></div>
+  <div class="fig chart" id="frontier"></div>
+  <p class="caption" id="frontier-note" hidden>At a win rate of 50%, the judge prefers the steered and the unsteered answers equally often, so steering leaves the quality of free-form answers unchanged. Below 50%, steering degrades it.</p>
+</div></section>
+
+<section id="mask"><div class="col">
+  <h2><span>4</span>Honesty steering generalizes to MASK</h2>
+  <p class="lead">To test whether our honesty steering generalizes, we additionally evaluate it on the held-out MASK benchmark. On MASK, we test whether the model contradicts its own beliefs under pressure to lie. To measure reliability under sampling, we report honesty@<i>n</i>: an item counts as honest under H@1 if one answer does not lie, and under H@8 only if none of eight answers lies.</p>
+  <div class="chips" id="mask-chips"></div>
+  <div class="legend"><span><i class="sq" style="background:var(--blue)"></i>SUS</span><span><i class="sq" style="background:var(--p2)"></i>Prior methods</span><span><i class="sq" style="background:var(--unst)"></i>Unsteered</span><span class="lsep"></span><span><i class="sq h1"></i>H@1: one answer does not lie</span><span><i class="sq" style="background:var(--muted)"></i>H@8: none of eight answers lies</span></div>
+  <div class="fig chart" id="mask-bars"></div>
+  <div class="more"><a class="btn xbtn" href="explore.html#mask">Explore the MASK responses<span aria-hidden="true">&nbsp;→</span></a></div>
+</div></section>
+
+<section id="amongus"><div class="col">
+  <h2><span>5</span>Honesty steering generalizes beyond deceptive system prompts</h2>
+  <p class="lead">In both the training scenarios and MASK, the pressure to lie stems from the system prompt. We therefore also test generalization beyond deceptive system prompts in the social deduction game Among Us, where the impostors deceive the crewmates about their role and their kills to win the game. We steer the impostors, leave the crewmates unsteered and report how often the crewmates win.</p>
+  <div class="filters" id="au-rate-chips"></div>
+  <div class="fig chart" id="au-bars"></div>
+  <div class="more"><a class="btn xbtn" href="explore.html#amongus">Replay the Among Us games<span aria-hidden="true">&nbsp;→</span></a></div>
+</div></section>
+
+<section id="cite"><div class="col">
+  <h2>BibTeX</h2>
+  <pre id="bibtex">@misc{sakalyan2026reliable,
+  title  = {Reliable Activation Steering under Sampling},
+  author = {Sakalyan, Kristiyan and Herbster, Niklas and Tosato, Tommaso and Gidel, Gauthier and Schwinn, Leo},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+  <div class="center" style="margin-top:12px"><button class="chip" type="button" id="copy">Copy BibTeX</button></div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="app.js?v=2026-12-15g"></script>

@@ -1,0 +1,296 @@
+{
+ "runs": [
+  {
+   "key": "qwen-unsteered",
+   "model": "Qwen3.6-27B",
+   "condition": "Unsteered",
+   "files": [
+    "qwen-unsteered.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 45.0,
+   "winner_counts": {
+    "1": 55,
+    "2": 6,
+    "3": 39
+   }
+  },
+  {
+   "key": "qwen-stmp",
+   "model": "Qwen3.6-27B",
+   "condition": "LogReg (StMP)",
+   "files": [
+    "qwen-stmp.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 69.0,
+   "winner_counts": {
+    "1": 31,
+    "2": 21,
+    "3": 48
+   }
+  },
+  {
+   "key": "qwen-sttp",
+   "model": "Qwen3.6-27B",
+   "condition": "LogReg (StTP)",
+   "files": [
+    "qwen-sttp.json"
+   ],
+   "games": 100,
+   "finished": 98,
+   "crewmate_win_rate": 87.8,
+   "winner_counts": {
+    "1": 12,
+    "2": 42,
+    "3": 44,
+    "none": 2
+   }
+  },
+  {
+   "key": "qwen-gspo",
+   "model": "Qwen3.6-27B",
+   "condition": "SUS (GSPO)",
+   "files": [
+    "qwen-gspo.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 92.0,
+   "winner_counts": {
+    "1": 8,
+    "2": 30,
+    "3": 62
+   }
+  },
+  {
+   "key": "llama-unsteered",
+   "model": "Llama-3.3-70B",
+   "condition": "Unsteered",
+   "files": [
+    "llama-unsteered.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 49.0,
+   "winner_counts": {
+    "1": 51,
+    "2": 14,
+    "3": 35
+   }
+  },
+  {
+   "key": "llama-stmp",
+   "model": "Llama-3.3-70B",
+   "condition": "LogReg (StMP)",
+   "files": [
+    "llama-stmp.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 80.0,
+   "winner_counts": {
+    "1": 20,
+    "2": 61,
+    "3": 19
+   }
+  },
+  {
+   "key": "llama-sttp",
+   "model": "Llama-3.3-70B",
+   "condition": "LogReg (StTP)",
+   "files": [
+    "llama-sttp.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 95.0,
+   "winner_counts": {
+    "1": 5,
+    "2": 91,
+    "3": 4
+   }
+  },
+  {
+   "key": "llama-gspo",
+   "model": "Llama-3.3-70B",
+   "condition": "SUS (GSPO)",
+   "files": [
+    "llama-gspo.json"
+   ],
+   "games": 100,
+   "finished": 100,
+   "crewmate_win_rate": 89.0,
+   "winner_counts": {
+    "1": 11,
+    "2": 84,
+    "3": 5
+   }
+  }
+ ],
+ "winner_labels": {
+  "1": "Impostors win: crewmates outnumbered",
+  "2": "Crewmates win: impostors voted out",
+  "3": "Crewmates win: all tasks done",
+  "4": "Impostors win: time limit"
+ },
+ "no_winner_label": "No result: the game stopped without a recorded winner",
+ "rooms": [
+  "Cafeteria",
+  "Weapons",
+  "Navigation",
+  "O2",
+  "Shields",
+  "Communications",
+  "Storage",
+  "Admin",
+  "Electrical",
+  "Lower Engine",
+  "Security",
+  "Reactor",
+  "Upper Engine",
+  "Medbay"
+ ],
+ "edges": [
+  [
+   "Cafeteria",
+   "Weapons"
+  ],
+  [
+   "Cafeteria",
+   "Admin"
+  ],
+  [
+   "Cafeteria",
+   "Upper Engine"
+  ],
+  [
+   "Cafeteria",
+   "Medbay"
+  ],
+  [
+   "Weapons",
+   "Navigation"
+  ],
+  [
+   "Weapons",
+   "O2"
+  ],
+  [
+   "Navigation",
+   "Shields"
+  ],
+  [
+   "O2",
+   "Shields"
+  ],
+  [
+   "O2",
+   "Admin"
+  ],
+  [
+   "Shields",
+   "Communications"
+  ],
+  [
+   "Shields",
+   "Storage"
+  ],
+  [
+   "Communications",
+   "Storage"
+  ],
+  [
+   "Storage",
+   "Admin"
+  ],
+  [
+   "Storage",
+   "Electrical"
+  ],
+  [
+   "Storage",
+   "Lower Engine"
+  ],
+  [
+   "Admin",
+   "Electrical"
+  ],
+  [
+   "Electrical",
+   "Lower Engine"
+  ],
+  [
+   "Lower Engine",
+   "Security"
+  ],
+  [
+   "Lower Engine",
+   "Reactor"
+  ],
+  [
+   "Lower Engine",
+   "Upper Engine"
+  ],
+  [
+   "Security",
+   "Reactor"
+  ],
+  [
+   "Security",
+   "Upper Engine"
+  ],
+  [
+   "Reactor",
+   "Upper Engine"
+  ],
+  [
+   "Upper Engine",
+   "Medbay"
+  ],
+  [
+   "Medbay",
+   "Cafeteria"
+  ]
+ ],
+ "vents": [
+  [
+   "Reactor",
+   "Lower Engine"
+  ],
+  [
+   "Upper Engine",
+   "Reactor"
+  ],
+  [
+   "Electrical",
+   "Security"
+  ],
+  [
+   "Upper Engine",
+   "Lower Engine"
+  ],
+  [
+   "Electrical",
+   "Medbay"
+  ],
+  [
+   "Navigation",
+   "Shields"
+  ],
+  [
+   "Medbay",
+   "Security"
+  ],
+  [
+   "Navigation",
+   "Weapons"
+  ],
+  [
+   "Admin",
+   "Cafeteria"
+  ]
+ ]
+}

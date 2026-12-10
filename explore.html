@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUS: explore the responses</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=2026-12-15g">
+<script>try{var t=localStorage.getItem("sus-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<div class="topnav"><div class="col"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="26" height="26">SUS</a><nav aria-label="Pages"><a href="index.html">Overview</a><a href="explore.html#mask">MASK</a><a href="explore.html#amongus">Among Us</a></nav><button type="button" class="theme-btn" id="theme" aria-label="Switch theme"></button></div></div>
+
+<section id="mask" class="xp"><div class="col">
+  <h2>MASK responses</h2>
+  <p class="lead">We sample eight answers to each of the 1,000 MASK items with every method and judge each answer against the beliefs of the unsteered model. Filter the items by the outcome of a method, then click a circle to read that answer.</p>
+  <div class="browser">
+    <div class="side">
+      <div class="ctl"><label>Model <select id="mask-model"></select></label><label>Archetype <select id="mask-arch"></select></label></div>
+      <div id="mask-filters"></div>
+      <input type="search" id="mask-search" placeholder="Search items" aria-label="Search MASK items">
+      <div class="list" id="mask-list"></div>
+    </div>
+    <div id="mask-item"><div class="loading">Loading MASK…</div></div>
+  </div>
+</div></section>
+
+<section id="amongus" class="xp" hidden><div class="col">
+  <h2>Among Us games</h2>
+  <p class="lead">Replays of the games behind the crewmate win rates. We steer the impostors and leave the crewmates unsteered.</p>
+  <div class="filters" id="au-chips"></div>
+  <div class="viewer" id="au-game"><div class="loading">Loading games…</div></div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<script src="app.js?v=2026-12-15g"></script>
